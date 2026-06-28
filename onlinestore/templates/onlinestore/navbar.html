@@ -1,0 +1,44 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Store</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+    <header>
+        <nav>
+            <a href="/">
+                <img src="{% static 'onlinestore/images/bookstore-logo.png' %}" alt="Book Store Logo" width="200" ,
+                    height="100" style="padding: 1px; border-radius: 4px;">
+            </a>
+
+
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'books' %}">Books</a>
+            <a href="{% url 'categories' %}">All Categories</a>
+            
+<!-- SEARCH BAR/ICON -->
+
+            <form class="search-form" action="{% url 'search' %}" method="get">
+                <input type="text" name="q" placeholder="Search books..." class="Search-input">
+                <button type="submit" class="search-btn">🔍</button>
+            </form>
+
+            <a href="{% url 'cart' %}">🛒 My Cart</a>
+
+        </nav>
+
+    </header>
+
+</body>
+
+<main>
+    {% block content %}{% endblock %}
+</main>
+
+</html>
