@@ -29,7 +29,8 @@
                 <button type="submit" class="search-btn">🔍</button>
             </form>
 
-            <a href="{% url 'cart' %}">🛒 My Cart</a>
+            <a href="{% url 'cart' %}"> 🛒 My Cart ({{ request.user.cart_items.count }})</a>
+            <!-- <a href="{% url 'cart' %}"> 🛒 My Cart ({{ cart_count }})</a> -->
 
         </nav>
 

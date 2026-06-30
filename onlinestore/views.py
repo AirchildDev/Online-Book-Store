@@ -1,5 +1,6 @@
-from django.shortcuts import render, get_object_or_404
-from .models import Book, Category
+from django.shortcuts import render, get_object_or_404, redirect
+from .models import Book, Category, CartItem
+
 
 
 # Create your views here.
@@ -29,8 +30,8 @@ def category_detail(request, id):
         "books": books
     })
 
-def cart(request):
-    return render(request, 'onlinestore/cart.html')
+# def cart(request):
+#     return render(request, 'onlinestore/cart.html')
 
 def search(request):
     query = request.GET.get("q")
@@ -38,3 +39,22 @@ def search(request):
     if query:
         results = Book.objects.filter(title__icontains = query )
     return render(request, "onlinestore/search.html", {"results": results, "query": query})
+
+# def cart_count(request):
+#     if request.user.is_authenticated:
+#         return{"cart_count": request.user.cart_items.count()}
+#     return{"cart_count": 0}
+
+def cart(request):
+    items = request.user.cart_item.all()
+    total = sum(item.subtotal() for item in items)
+    return render(request, "onlinestore/cart.html", {"item": items, "total": total})
+
+def add_to_cart(request, book_id):
+    book = get_object_or_404(Book, id = book_id)
+    cart_item, created = CartItem.objects.get_or_create(user = request.user, book = book,)
+
+    if not created:
+        cart_item.quantity += 1
+        cart_item.save()
+    return redirect("cart")
