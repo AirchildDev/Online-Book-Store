@@ -77,7 +77,7 @@ SCREENSHOTS
 ![Home Page](assets/bookstore_homepage.png)
 
 ### Book Detail
-![Book Detail](assets/bookstore_bookdetail.png)
+![Book Detail](assets/bookstore_bookdetails.png)
 
 ### Cart Page
 ![Cart Page](assets/bookstore_cart.png)
